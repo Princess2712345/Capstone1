@@ -52,7 +52,10 @@ function assign() {
           and load-balances across Valencia consultants. High acuity never waits in OPD.
         </p>
       </div>
-      <NuxtLink class="btn secondary" to="/patients">Open registry</NuxtLink>
+      <div class="toolbar">
+        <NuxtLink class="btn secondary" to="/consult">Consultation guidance</NuxtLink>
+        <NuxtLink class="btn secondary" to="/patients">Open registry</NuxtLink>
+      </div>
     </header>
 
     <section class="split">

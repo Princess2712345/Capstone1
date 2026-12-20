@@ -67,6 +67,7 @@ const queueAhead = computed(() =>
     <p class="pt-kicker" style="margin-top:22px">Shortcuts</p>
     <h2 style="margin:6px 0 12px">What do you need today?</h2>
     <div class="pt-tiles">
+      <NuxtLink class="pt-tile" to="/portal/guidance"><span class="pt-ico" style="background:#e7f8ef">Aa</span><span><strong>Consultation guidance</strong><div class="muted">Cebuano, Filipino, or English</div></span></NuxtLink>
       <NuxtLink class="pt-tile" to="/portal/book"><span class="pt-ico" style="background:#e8f0ff">📅</span><span><strong>Book consultation</strong><div class="muted">Find the right care</div></span></NuxtLink>
       <NuxtLink class="pt-tile" to="/portal/visit"><span class="pt-ico" style="background:#e7f8ef">🗓</span><span><strong>My appointments</strong><div class="muted">{{ upcoming.length }} upcoming</div></span></NuxtLink>
       <NuxtLink class="pt-tile" to="/portal/queue"><span class="pt-ico" style="background:#fff4e0">⏱</span><span><strong>My queue</strong><div class="muted">A-014 · {{ queueAhead }} ahead</div></span></NuxtLink>

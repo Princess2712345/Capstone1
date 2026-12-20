@@ -77,6 +77,7 @@ function book() {
       <div class="toolbar">
         <NuxtLink class="btn secondary" to="/patients">Registry</NuxtLink>
         <NuxtLink class="btn secondary" to="/triage">Route</NuxtLink>
+        <NuxtLink class="btn secondary" :to="`/consult?patient=${patient.id}`">Guide</NuxtLink>
         <NuxtLink class="btn secondary" to="/pharmacy">Issue e-Rx</NuxtLink>
       </div>
     </header>

@@ -2,7 +2,7 @@ import type { EsiLevel, SymptomHit } from './types'
 
 const LEXICON: Array<Omit<SymptomHit, 'phrase'> & { keys: string[] }> = [
   {
-    keys: ['unresponsive', 'walay tubag', 'not breathing', 'no pulse', 'cardiac arrest'],
+    keys: ['unresponsive', 'walay tubag', 'hindi tumutugon', 'walang pulso', 'hindi humihinga', 'not breathing', 'no pulse', 'cardiac arrest'],
     system: 'Resuscitation',
     icd10: 'I46.9',
     icdLabel: 'Cardiac arrest, unspecified',
@@ -10,7 +10,7 @@ const LEXICON: Array<Omit<SymptomHit, 'phrase'> & { keys: string[] }> = [
     urgency: 10
   },
   {
-    keys: ['severe bleeding', 'hemorrhage', 'dugo nga dili hunong', 'gunshot', 'stab'],
+    keys: ['severe bleeding', 'hemorrhage', 'dugo nga dili hunong', 'hindi tumitigil ang dugo', 'malakas na pagdurugo', 'gunshot', 'stab'],
     system: 'Trauma',
     icd10: 'R58',
     icdLabel: 'Hemorrhage, not elsewhere classified',
@@ -18,7 +18,7 @@ const LEXICON: Array<Omit<SymptomHit, 'phrase'> & { keys: string[] }> = [
     urgency: 9
   },
   {
-    keys: ['chest pain', 'chest discomfort', 'sakit sa dughan', 'sakit sa dibdib', 'pressure in chest', 'crushing chest'],
+    keys: ['chest pain', 'chest discomfort', 'sakit sa dughan', 'masakit ang dibdib', 'masikip ang dibdib', 'sakit sa dibdib', 'pressure in chest', 'crushing chest'],
     system: 'Cardiovascular',
     icd10: 'R07.9',
     icdLabel: 'Chest pain, unspecified',
@@ -26,7 +26,7 @@ const LEXICON: Array<Omit<SymptomHit, 'phrase'> & { keys: string[] }> = [
     urgency: 8
   },
   {
-    keys: ['lisod pagginhawa', 'shortness of breath', 'cannot breathe', 'dyspnea', 'hapo'],
+    keys: ['lisod pagginhawa', 'shortness of breath', 'hirap akong huminga', 'hirap huminga', 'hinihingal', 'hindi makahinga', 'cannot breathe', 'dyspnea', 'hapo'],
     system: 'Respiratory',
     icd10: 'R06.0',
     icdLabel: 'Dyspnea',
@@ -34,7 +34,7 @@ const LEXICON: Array<Omit<SymptomHit, 'phrase'> & { keys: string[] }> = [
     urgency: 8
   },
   {
-    keys: ['stroke', 'weak one side', 'slurred speech', 'face droop', 'kalit nga paralisis'],
+    keys: ['stroke', 'weak one side', 'slurred speech', 'face droop', 'kalit nga paralisis', 'baluktot ang mukha', 'malabo ang pagsasalita', 'mahina ang isang'],
     system: 'Neurologic',
     icd10: 'I64',
     icdLabel: 'Stroke, not specified as hemorrhage or infarction',
@@ -42,7 +42,7 @@ const LEXICON: Array<Omit<SymptomHit, 'phrase'> & { keys: string[] }> = [
     urgency: 9
   },
   {
-    keys: ['pregnant', 'buntis', 'bleeding in pregnancy', 'dugo samtang buntis', 'labor'],
+    keys: ['pregnant', 'buntis', 'bleeding in pregnancy', 'dugo samtang buntis', 'dinudugo habang buntis', 'pagbubuntis', 'labor'],
     system: 'Obstetric',
     icd10: 'O20.9',
     icdLabel: 'Hemorrhage in early pregnancy, unspecified',
@@ -50,7 +50,7 @@ const LEXICON: Array<Omit<SymptomHit, 'phrase'> & { keys: string[] }> = [
     urgency: 7
   },
   {
-    keys: ['fracture', 'broken bone', 'nabali', 'cannot walk after fall', 'dislocation'],
+    keys: ['fracture', 'broken bone', 'nabalian', 'nabali', 'cannot walk after fall', 'bali ang buto', 'dislocation'],
     system: 'Musculoskeletal',
     icd10: 'T14.2',
     icdLabel: 'Fracture of unspecified body region',
@@ -58,7 +58,7 @@ const LEXICON: Array<Omit<SymptomHit, 'phrase'> & { keys: string[] }> = [
     urgency: 6
   },
   {
-    keys: ['joint swelling', 'hubag sa tuhod', 'sprain', 'sakit sa lutahan'],
+    keys: ['joint swelling', 'hubag sa tuhod', 'namamaga ang tuhod', 'sakit sa kasu-kasuan', 'sprain', 'sakit sa lutahan'],
     system: 'Musculoskeletal',
     icd10: 'M25.5',
     icdLabel: 'Pain in joint',
@@ -66,7 +66,7 @@ const LEXICON: Array<Omit<SymptomHit, 'phrase'> & { keys: string[] }> = [
     urgency: 4
   },
   {
-    keys: ['polyuria', 'polydipsia', 'high sugar', 'diabetes', 'kanunay mo-ihi', 'kauhaw'],
+    keys: ['polyuria', 'polydipsia', 'high sugar', 'diabetes', 'kanunay mo-ihi', 'madalas umihi', 'laging nauuhaw', 'mataas ang asukal', 'kauhaw'],
     system: 'Endocrine',
     icd10: 'E11.9',
     icdLabel: 'Type 2 diabetes mellitus without complications',
@@ -74,7 +74,7 @@ const LEXICON: Array<Omit<SymptomHit, 'phrase'> & { keys: string[] }> = [
     urgency: 4
   },
   {
-    keys: ['fever', 'hilanat', 'init ang lawas'],
+    keys: ['fever', 'hilanat', 'lagnat', 'mainit ang katawan', 'init ang lawas'],
     system: 'General',
     icd10: 'R50.9',
     icdLabel: 'Fever, unspecified',
@@ -90,7 +90,7 @@ const LEXICON: Array<Omit<SymptomHit, 'phrase'> & { keys: string[] }> = [
     urgency: 4
   },
   {
-    keys: ['diarrhea', 'kalibanga', 'ors', 'dehydration', 'kusog mo-totoe'],
+    keys: ['diarrhea', 'kalibanga', 'pagtatae', 'nagtatae', 'ors', 'dehydration', 'kusog mo-totoe'],
     system: 'Gastrointestinal',
     icd10: 'A09',
     icdLabel: 'Infectious gastroenteritis and colitis',
@@ -98,7 +98,7 @@ const LEXICON: Array<Omit<SymptomHit, 'phrase'> & { keys: string[] }> = [
     urgency: 5
   },
   {
-    keys: ['vomiting', 'nagsuka', 'nagsuka-suka'],
+    keys: ['vomiting', 'nagsusuka', 'pagsusuka', 'nagsuka-suka', 'nagsuka'],
     system: 'Gastrointestinal',
     icd10: 'R11',
     icdLabel: 'Nausea and vomiting',
@@ -106,7 +106,7 @@ const LEXICON: Array<Omit<SymptomHit, 'phrase'> & { keys: string[] }> = [
     urgency: 4
   },
   {
-    keys: ['rash', 'pantal', 'itching', 'kati', 'hives'],
+    keys: ['rash', 'pantal', 'makati ang balat', 'itching', 'kati', 'hives'],
     system: 'Dermatologic',
     icd10: 'R21',
     icdLabel: 'Rash and other nonspecific skin eruption',
@@ -114,7 +114,7 @@ const LEXICON: Array<Omit<SymptomHit, 'phrase'> & { keys: string[] }> = [
     urgency: 2
   },
   {
-    keys: ['sore throat', 'sakit sa tutunlan', 'ear pain', 'sakit sa dalunggan'],
+    keys: ['sore throat', 'sakit sa tutunlan', 'sakit sa lalamunan', 'ear pain', 'sakit sa tainga', 'sakit sa dalunggan'],
     system: 'ENT',
     icd10: 'J02.9',
     icdLabel: 'Acute pharyngitis, unspecified',
@@ -122,7 +122,7 @@ const LEXICON: Array<Omit<SymptomHit, 'phrase'> & { keys: string[] }> = [
     urgency: 3
   },
   {
-    keys: ['anxiety', 'depression', 'cannot sleep', 'suicidal', 'kaguol'],
+    keys: ['anxiety', 'depression', 'cannot sleep', 'suicidal', 'gustong magpakamatay', 'nalulungkot', 'hindi makatulog', 'kaguol'],
     system: 'Mental health',
     icd10: 'F32.9',
     icdLabel: 'Major depressive disorder, unspecified',
@@ -138,7 +138,7 @@ const LEXICON: Array<Omit<SymptomHit, 'phrase'> & { keys: string[] }> = [
     urgency: 3
   },
   {
-    keys: ['headache', 'sakit sa ulo', 'migraine'],
+    keys: ['headache', 'sakit ng ulo', 'masakit ang ulo', 'sakit sa ulo', 'migraine'],
     system: 'Neurologic',
     icd10: 'R51',
     icdLabel: 'Headache',
@@ -146,7 +146,7 @@ const LEXICON: Array<Omit<SymptomHit, 'phrase'> & { keys: string[] }> = [
     urgency: 2
   },
   {
-    keys: ['hypertension', 'high blood', 'tambok ang dugo', 'dizziness', 'lipong'],
+    keys: ['hypertension', 'high blood', 'altapresyon', 'mataas ang dugo', 'nahihilo', 'tambok ang dugo', 'dizziness', 'lipong'],
     system: 'Cardiovascular',
     icd10: 'I10',
     icdLabel: 'Essential (primary) hypertension',
@@ -154,7 +154,7 @@ const LEXICON: Array<Omit<SymptomHit, 'phrase'> & { keys: string[] }> = [
     urgency: 3
   },
   {
-    keys: ['uti', 'sakit mo-ihi', 'burning urination', 'flank pain'],
+    keys: ['uti', 'sakit mo-ihi', 'masakit umihi', 'mahapdi umihi', 'burning urination', 'flank pain'],
     system: 'Genitourinary',
     icd10: 'N39.0',
     icdLabel: 'Urinary tract infection, site not specified',
@@ -196,10 +196,10 @@ export function extractSymptoms(text: string): SymptomHit[] {
 export function scoreEsi(hits: SymptomHit[], age: number, complaint: string): { esi: EsiLevel; label: string; bypass: boolean; transport: boolean } {
   const max = hits[0]?.urgency ?? 1
   const hay = complaint.toLowerCase()
-  const pediatricFever = age < 5 && hits.some(h => h.phrase.includes('fever') || h.phrase.includes('hilanat'))
+  const pediatricFever = age < 5 && hits.some(h => /fever|hilanat|lagnat/.test(h.phrase))
 
   if (max >= 9) return { esi: 1, label: 'Resuscitation', bypass: true, transport: true }
-  if (max >= 8 || hay.includes('diaphoresis') || hay.includes('radiating to arm')) {
+  if (max >= 8 || /diaphoresis|radiating to arm|pinagpapawisan|nagsingot|cold sweat/.test(hay)) {
     return { esi: 2, label: 'Emergency', bypass: true, transport: true }
   }
   if (max >= 6 || pediatricFever || hay.includes('dehydration') || hay.includes('nagsuka-suka')) {

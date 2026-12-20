@@ -26,6 +26,7 @@ import type {
   TransferRec,
   TriageResult
 } from '~/utils/types'
+import { buildConsultationGuide, subjectAge, type ConsultationGuide, type LangChoice } from '~/utils/consult'
 
 const STORE_KEY = 'vco-ops-v5'
 const SERVICE_TIMES = [
@@ -73,6 +74,7 @@ export function usePlatform() {
   const audits = useState<AuditEvent[]>('audits', () => [])
   const flash = useState<string>('flash', () => '')
   const lastTriage = useState<TriageResult | null>('lastTriage', () => null)
+  const lastGuide = useState<ConsultationGuide | null>('lastGuide', () => null)
   const clock = useState('clock', () => '10:28')
   const query = useState('globalQuery', () => '')
 
@@ -145,9 +147,10 @@ export function usePlatform() {
 
   function runTriage(complaint: string, patient: Patient): TriageResult {
     const hits = extractSymptoms(complaint)
-    const scored = scoreEsi(hits, patient.age, complaint)
+    const age = subjectAge(complaint, patient.age)
+    const scored = scoreEsi(hits, age, complaint)
     let specialty = hits[0]?.specialty || 'General Practice'
-    if (patient.age < 12 && specialty === 'General Practice') specialty = 'Pediatrics'
+    if (age < 12 && specialty === 'General Practice') specialty = 'Pediatrics'
     if (patient.conditions.some(c => /pregnan/i.test(c)) && hits.some(h => h.system === 'Obstetric' || /bleed|dugo/.test(complaint.toLowerCase()))) {
       specialty = 'OB-GYN'
     }
@@ -201,6 +204,33 @@ export function usePlatform() {
       ? `ESI ${scored.esi}: ER bypass + transport dispatch from ${patient.barangay}.`
       : `Routed to ${specialty} · ${picked.doctor.name}`)
     return result
+  }
+
+  function runConsultation(complaint: string, patient: Patient, preference: LangChoice = 'auto') {
+    const result = runTriage(complaint, patient)
+    const guide = buildConsultationGuide({
+      complaint,
+      age: subjectAge(complaint, patient.age),
+      preference,
+      hits: result.hits,
+      esi: result.esi,
+      bypass: result.bypassEr
+    })
+    lastGuide.value = guide
+    recordEncounter({
+      patientId: patient.id,
+      complaint,
+      esi: result.esi,
+      specialty: result.specialty,
+      doctorId: result.doctor?.id,
+      facilityId: result.facility?.id,
+      labs: result.labs,
+      note: `${guide.languageName} consultation guide · ${guide.topicLabel.en}. ${guide.dispositionLine.en}`,
+      kind: 'consult'
+    })
+    log('Consult guide', `${patient.name} · ${guide.languageName} · ${guide.topicLabel.en}`)
+    notify(`Consultation guide ready in ${guide.languageName}. Confirm with the clinician before you advise.`)
+    return { result, guide }
   }
 
   function commitTriageToSchedule(patient: Patient, result: TriageResult) {
@@ -288,7 +318,7 @@ export function usePlatform() {
   }) {
     const complaint = input.complaint.trim()
     const hits = extractSymptoms(complaint)
-    const scored = scoreEsi(hits, input.age, complaint)
+    const scored = scoreEsi(hits, subjectAge(complaint, input.age), complaint)
     if (scored.bypass) {
       notify('Chest pain, severe breathing trouble, collapse, or heavy bleeding: go to City Infirmary ER. Do not wait in OPD.')
       return { ok: false as const, emergency: true, overflow: undefined as string | undefined, appointment: undefined, patient: undefined, reroutedTo: undefined as string | undefined }
@@ -991,6 +1021,7 @@ export function usePlatform() {
     audits,
     flash,
     lastTriage,
+    lastGuide,
     clock,
     query,
     rhu1Load,
@@ -1003,6 +1034,7 @@ export function usePlatform() {
     drugById,
     csv,
     runTriage,
+    runConsultation,
     commitTriageToSchedule,
     bookOnline,
     bookNextOpen,

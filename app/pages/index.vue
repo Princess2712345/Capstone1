@@ -10,6 +10,7 @@ const steps = [
 
 const features = [
   { title: 'AI-assisted routing', body: 'Guide patients to the right specialty without replacing clinical judgment.' },
+  { title: 'Multilingual consultation guidance', body: 'Read the visit back in Cebuano, Filipino, or English, with the questions and red flags for that complaint.' },
   { title: 'Scheduling that fits', body: 'Coordinate online and walk-in availability across RHUs and BHS sites.' },
   { title: 'One care record', body: 'Give authorized teams the context they need at every visit.' },
   { title: 'Live queue visibility', body: 'Keep patients and front-desk teams aligned on wait times.' },

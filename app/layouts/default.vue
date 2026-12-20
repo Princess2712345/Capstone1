@@ -33,6 +33,7 @@ async function goSearch() {
         <div class="nav-group-label">Operations</div>
         <NuxtLink class="nav-link" to="/ops">Command floor</NuxtLink>
         <NuxtLink class="nav-link" to="/triage">Specialty routing</NuxtLink>
+        <NuxtLink class="nav-link" to="/consult">Consultation guidance</NuxtLink>
         <NuxtLink class="nav-link" to="/schedule">Hybrid queue</NuxtLink>
         <div class="nav-group-label">Clinical</div>
         <NuxtLink class="nav-link" to="/patients">Patient registry</NuxtLink>

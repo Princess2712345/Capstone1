@@ -7,6 +7,7 @@ const title = computed(() => {
   const map: Record<string, string> = {
     '/portal': identity.value ? `Good morning, ${identity.value.name.split(' ')[0]}` : 'Patient portal',
     '/portal/book': 'Book a consultation',
+    '/portal/guidance': 'Consultation guidance',
     '/portal/visit': 'Appointments',
     '/portal/queue': 'My queue',
     '/portal/rx': 'Prescriptions',
@@ -39,6 +40,7 @@ const links = [
   { to: '/portal/rx', label: 'Prescriptions' },
   { to: '/portal/referrals', label: 'Referrals' },
   { to: '/portal/messages', label: 'Messages / SMS' },
+  { to: '/portal/guidance', label: 'Consultation guidance' },
   { to: '/portal/book', label: 'Book consultation' }
 ]
 </script>

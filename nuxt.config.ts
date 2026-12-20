@@ -32,7 +32,7 @@ export default defineNuxtConfig({
   css: ['~/assets/css/main.css', '~/assets/css/vc.css'],
   app: {
     head: {
-      title: 'Valencia Care — AI-Driven Integrated Health Platform',
+      title: 'Valencia-Care — AI-Assisted Community Healthcare with Multilingual Consultation Guidance',
       meta: [
         {
           name: 'description',

@@ -8,7 +8,12 @@ const { patients, facilities, doctors, bookFromPortal, facById } = usePlatform()
 
 const me = computed(() => patients.value.find(p => p.id === identity.value?.patientId) ?? null)
 const step = ref(1)
-const complaint = ref('I have been experiencing chest discomfort and difficulty breathing.')
+const route = useRoute()
+const complaint = ref(
+  typeof route.query.complaint === 'string' && route.query.complaint.trim()
+    ? route.query.complaint
+    : 'I have been experiencing chest discomfort and difficulty breathing.'
+)
 const picked = ref('')
 const bookedId = ref('')
 const emergency = ref(false)
